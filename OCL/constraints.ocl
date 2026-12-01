@@ -1,0 +1,56 @@
+-- Constraint 1: Appointment start time must be before end time
+
+context Appointment
+inv ValidAppointmentTime:
+    self.startDateTime < self.endDateTime
+
+
+-- Constraint 2: Every referral must identify a referring professional
+
+context Referral
+inv ReferringProfessionalRequired:
+    not self.referringProfessional.oclIsUndefined()
+
+
+-- Constraint 3: Every referral must identify a requested specialty or professional
+
+context Referral
+inv RequestedSpecialtyOrProfessional:
+    not self.requestedSpecialty.oclIsUndefined() or
+    not self.requestedProfessional.oclIsUndefined()
+
+
+-- Constraint 4: A booked appointment must be within the professional's availability
+
+context Appointment
+inv WithinProfessionalAvailability:
+    self.status <> AppointmentStatus::CANCELLED implies
+        self.professional.getAllSlots()->exists(slot |
+            slot.contains(self.getTimeSlot())
+        )
+
+
+-- Constraint 5: A professional may not be double booked
+
+context HealthCareProfessional
+inv NoProfessionalDoubleBooking:
+    self.appointments
+        ->select(a | a.status <> AppointmentStatus::CANCELLED)
+        ->forAll(a1, a2 |
+            a1 <> a2 implies
+                (a1.endDateTime <= a2.startDateTime or
+                 a2.endDateTime <= a1.startDateTime)
+        )
+
+
+-- Constraint 6: No resources may be double booked
+
+context Resource
+inv NoResourceDoubleBooking:
+    self.allocations
+        ->select(r | r.appointment.status <> AppointmentStatus::CANCELLED)
+        ->forAll(r1, r2 |
+            r1 <> r2 implies
+                (r1.appointment.endDateTime <= r2.appointment.startDateTime or
+                 r2.appointment.endDateTime <= r1.appointment.startDateTime)
+        )
