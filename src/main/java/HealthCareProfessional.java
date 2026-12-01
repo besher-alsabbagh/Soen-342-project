@@ -86,6 +86,9 @@ public class HealthCareProfessional {
     public void addAppointment(Appointment appointment) {
         appointments.add(appointment);
     }
+    public List<Appointment> getAppointments() {
+        return appointments;
+    }
 
     private List<TimeSlot> removeBookedSlots(List<TimeSlot> slots) {
         List<TimeSlot> free = new ArrayList<>(slots);

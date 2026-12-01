@@ -10,4 +10,7 @@ public class AdministrativeStaff {
     public String getStaffId() {
         return staffId;
     }
+    public String getName() {
+        return name;
+    }
 }

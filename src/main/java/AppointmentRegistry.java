@@ -23,4 +23,7 @@ public class AppointmentRegistry {
         }
         return null;
     }
+    public List<Appointment> getAllAppointments() {
+        return appointments;
+    }
 }
