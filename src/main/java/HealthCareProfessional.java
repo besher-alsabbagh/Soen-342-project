@@ -23,6 +23,13 @@ public class HealthCareProfessional {
         this.name = name;
         this.professionalType = professionalType;
     }
+    
+    public HealthCareProfessional(String professionalId, String name, String licenseNumber,
+                                  String professionalType, boolean isExternal) {
+        this(professionalId, name, professionalType);
+        this.licenseNumber = licenseNumber;
+        this.isExternal = isExternal;
+    }
 
     public void addAvailability(LocalDate startDate, LocalDate endDate,
                                 RepetitionPattern repetitionPattern,
@@ -46,6 +53,17 @@ public class HealthCareProfessional {
 
     public String getName() {
         return name;
+    }
+    public String getLicenseNumber() {
+        return licenseNumber;
+    }
+
+    public boolean isExternal() {
+        return isExternal;
+    }
+
+    public Schedule getSchedule() {
+        return schedule;
     }
 
     public String getProfessionalType() {

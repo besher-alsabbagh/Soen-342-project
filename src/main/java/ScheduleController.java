@@ -31,6 +31,7 @@ public class ScheduleController {
 
         selectedProfessional.addAvailability(startDate, endDate,
                 repetitionPattern, daysOfWeek, startTime, endTime);
+        professionalRegistry.save(selectedProfessional);
     }
 
     // Pass null for professionalId or specialty to search all
@@ -52,7 +53,9 @@ public class ScheduleController {
 
     // Returns the number of slots imported
     public int importFromCSV(String filePath) throws IOException {
-        return new AvailabilityCsvImporter(professionalRegistry).importFrom(filePath);
+        int imported = new AvailabilityCsvImporter(professionalRegistry).importFrom(filePath);
+        professionalRegistry.saveAll();   // persist new specialties and availability
+        return imported;
     }
 
     // Returns the number of slots exported

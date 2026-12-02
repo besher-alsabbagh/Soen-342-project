@@ -33,7 +33,16 @@ public class Referral {
         this.requestedSpecialty = requestedSpecialty;
         this.requestedProfessional = requestedProfessional;
     }
-
+    /** Rebuilds a saved referral from the database (keeps its status). */
+    Referral(String referralId, LocalDate date, String clinicalReason,
+             ReferralPriority priority, ReferralStatus status, Patient patient,
+             HealthCareProfessional referringProfessional,
+             MedicalSpecialty requestedSpecialty,
+             HealthCareProfessional requestedProfessional) {
+        this(referralId, date, clinicalReason, priority, patient,
+                referringProfessional, requestedSpecialty, requestedProfessional);
+        this.status = status;
+    }
     public String getType() {
         if (requestedSpecialty != null) {
             return requestedSpecialty.getName();

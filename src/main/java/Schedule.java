@@ -26,6 +26,15 @@ public class Schedule {
         }
     }
 
+    public List<AvailabilityBlock> getBlocks() {
+        return blocks;
+    }
+
+    /** Used when loading a saved block from the database. */
+    void addBlock(AvailabilityBlock block) {
+        blocks.add(block);
+    }
+
     public int getBlockCount() {
         return blocks.size();
     }

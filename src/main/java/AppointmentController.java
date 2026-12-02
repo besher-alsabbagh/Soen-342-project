@@ -62,20 +62,30 @@ public class AppointmentController {
                                                     String referralId) {
         Referral referral = findReferralOrThrow(referralId);
         Optional<Appointment> booking = requestAppointment(patientId, professionalId, slot);
-        booking.ifPresent(appointment -> appointment.setReferral(referral));
+        booking.ifPresent(appointment -> {
+            appointment.setReferral(referral);
+            appointmentRegistry.save(appointment);
+            referralRegistry.save(referral);
+        });
         return booking;
     }
 
     public void confirmAppointment(String appointmentId) {
-        findAppointmentOrThrow(appointmentId).confirm();
+        Appointment appointment = findAppointmentOrThrow(appointmentId);
+        appointment.confirm();
+        appointmentRegistry.save(appointment);
     }
 
     public void cancelAppointment(String appointmentId) {
-        findAppointmentOrThrow(appointmentId).cancel();
+        Appointment appointment = findAppointmentOrThrow(appointmentId);
+        appointment.cancel();
+        appointmentRegistry.save(appointment);
     }
 
     public void recordAdditionalNotes(String appointmentId, String notes) {
-        findAppointmentOrThrow(appointmentId).setAdditionalNotes(notes);
+        Appointment appointment = findAppointmentOrThrow(appointmentId);
+        appointment.setAdditionalNotes(notes);
+        appointmentRegistry.save(appointment);
     }
 
     public void reserveResource(String appointmentId, String resourceId) {
@@ -85,6 +95,7 @@ public class AppointmentController {
             throw new IllegalArgumentException("Resource not found");
         }
         appointment.reserveResource(resource);
+        appointmentRegistry.save(appointment);
     }
 
     // Pass null for requestedSpecialty or requestedProfessionalId, but not both

@@ -1,0 +1,8 @@
+# Maven build output
+target/
+
+# Local databases created when running the program / tests
+*.db
+
+# IntelliJ build output
+out/
