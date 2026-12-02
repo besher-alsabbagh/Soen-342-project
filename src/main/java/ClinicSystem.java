@@ -36,6 +36,10 @@ public class ClinicSystem implements AutoCloseable {
                 referrals, resources, currentStaff);
     }
 
+    public ExportController exportController() {
+        return new ExportController(appointments, new ICalGateway());
+    }
+
     public PatientRegistry getPatients() {
         return patients;
     }
