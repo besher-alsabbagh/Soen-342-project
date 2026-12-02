@@ -9,6 +9,7 @@ public class AvailabilityBlock {
     private LocalDate startDate;
     private LocalDate endDate;
     private RepetitionPattern repetitionPattern;
+    private Long blockId;   // Identity Field: null until saved to the database
 
     public AvailabilityBlock(DayOfWeek dayOfWeek, LocalTime startTime,
                              LocalTime endTime, LocalDate startDate,
@@ -19,6 +20,13 @@ public class AvailabilityBlock {
         this.startDate = startDate;
         this.endDate = endDate;
         this.repetitionPattern = repetitionPattern;
+    }
+    public Long getBlockId() {
+        return blockId;
+    }
+
+    void setBlockId(Long blockId) {
+        this.blockId = blockId;
     }
 
     public DayOfWeek getDayOfWeek() {

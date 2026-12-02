@@ -27,6 +27,30 @@ public class Appointment {
         this.requestedAt = LocalDateTime.now();
         this.status = AppointmentStatus.REQUESTED;
     }
+    /** Rebuilds a saved appointment from the database (keeps its id, time and status). */
+    Appointment(String appointmentId, LocalDateTime requestedAt,
+                LocalDateTime startDateTime, LocalDateTime endDateTime,
+                AppointmentStatus status, String additionalNotes,
+                Patient patient, HealthCareProfessional professional,
+                AdministrativeStaff requestedBy, Referral referral) {
+        this.appointmentId = appointmentId;
+        this.requestedAt = requestedAt;
+        this.startDateTime = startDateTime;
+        this.endDateTime = endDateTime;
+        this.status = status;
+        this.additionalNotes = additionalNotes;
+        this.patient = patient;
+        this.professional = professional;
+        this.requestedBy = requestedBy;
+        this.referral = referral;
+    }
+
+    /** Re-attaches a saved resource reservation without re-checking availability. */
+    void restoreAllocation(Resource resource) {
+        ResourceAllocation allocation = new ResourceAllocation(this, resource);
+        resourceAllocations.add(allocation);
+        resource.addAllocation(allocation);
+    }
 
     public void confirm() {
         if (status != AppointmentStatus.REQUESTED) {

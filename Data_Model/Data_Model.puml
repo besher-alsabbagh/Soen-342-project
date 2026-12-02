@@ -1,0 +1,116 @@
+@startuml DataModel
+title SOEN 342 - System Data Model (SQLite)
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 80
+hide methods
+hide circle
+
+' One class per table. PK = primary key, FK = foreign key.
+' Dates and times are stored as ISO-8601 TEXT.
+
+class patient <<table>> {
+  PK patient_id : TEXT
+  first_name : TEXT NOT NULL
+  last_name : TEXT NOT NULL
+  date_of_birth : TEXT
+  phone_number : TEXT
+}
+
+class administrative_staff <<table>> {
+  PK staff_id : TEXT
+  name : TEXT
+}
+
+class health_care_professional <<table>> {
+  PK professional_id : TEXT
+  name : TEXT
+  license_number : TEXT
+  professional_type : TEXT
+  is_external : INTEGER (0/1)
+}
+
+class medical_specialty <<table>> {
+  PK name : TEXT
+}
+
+class professional_specialty <<table>> {
+  PK, FK professional_id : TEXT
+  PK, FK specialty_name : TEXT
+}
+
+class availability_block <<table>> {
+  PK block_id : INTEGER AUTOINCREMENT
+  FK professional_id : TEXT NOT NULL
+  day_of_week : TEXT
+  start_time : TEXT
+  end_time : TEXT
+  start_date : TEXT
+  end_date : TEXT
+  repetition_pattern : TEXT
+  --
+  CHECK start_time < end_time
+  CHECK start_date <= end_date
+}
+
+class referral <<table>> {
+  PK referral_id : TEXT
+  referral_date : TEXT
+  clinical_reason : TEXT
+  priority : TEXT
+  status : TEXT
+  FK patient_id : TEXT
+  FK referring_professional_id : TEXT NOT NULL
+  FK requested_specialty : TEXT
+  FK requested_professional_id : TEXT
+  --
+  CHECK requested_specialty IS NOT NULL
+     OR requested_professional_id IS NOT NULL
+}
+
+class appointment <<table>> {
+  PK appointment_id : TEXT
+  requested_at : TEXT
+  start_date_time : TEXT
+  end_date_time : TEXT
+  status : TEXT
+  additional_notes : TEXT
+  FK patient_id : TEXT NOT NULL
+  FK professional_id : TEXT NOT NULL
+  FK requested_by : TEXT
+  FK referral_id : TEXT
+  --
+  CHECK start_date_time < end_date_time
+}
+
+class resource <<table>> {
+  PK resource_id : TEXT
+  name : TEXT NOT NULL
+  type : TEXT
+}
+
+class resource_allocation <<table>> {
+  PK, FK appointment_id : TEXT
+  PK, FK resource_id : TEXT
+}
+
+' ---------------- Relationships (FK side "*", referenced side "1" or "0..1") ----------------
+health_care_professional "1" -- "*" professional_specialty
+medical_specialty "1" -- "*" professional_specialty
+
+health_care_professional "1" -- "*" availability_block
+
+patient "0..1" -- "*" referral
+health_care_professional "1" -- "*" referral : referring
+medical_specialty "0..1" -- "*" referral : requested
+health_care_professional "0..1" -- "*" referral : requested
+
+patient "1" -- "*" appointment
+health_care_professional "1" -- "*" appointment
+administrative_staff "0..1" -- "*" appointment : requested_by
+referral "0..1" -- "*" appointment
+
+appointment "1" -- "*" resource_allocation
+resource "1" -- "*" resource_allocation
+@enduml
