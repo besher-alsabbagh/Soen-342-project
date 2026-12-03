@@ -4,5 +4,8 @@ target/
 # Local databases created when running the program / tests
 *.db
 
+# iCal files created when running the program
+*.ics
+
 # IntelliJ build output
 out/

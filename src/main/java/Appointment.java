@@ -52,11 +52,11 @@ public class Appointment {
         resource.addAllocation(allocation);
     }
 
-    public void confirm() {
-        if (status != AppointmentStatus.REQUESTED) {
+    public void setStatus(AppointmentStatus newStatus) {
+        if (newStatus == AppointmentStatus.CONFIRMED && status != AppointmentStatus.REQUESTED) {
             throw new IllegalStateException("Only requested appointments can be confirmed");
         }
-        status = AppointmentStatus.CONFIRMED;
+        status = newStatus;
     }
 
     public void cancel() {

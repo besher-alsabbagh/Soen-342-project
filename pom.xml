@@ -24,7 +24,12 @@
             <version>3.46.1.0</version>
         </dependency>
 
-        <!-- iCal4j (iCal export gateway): add here -->
+        <!-- iCal4j (iCal export gateway) -->
+        <dependency>
+            <groupId>org.mnode.ical4j</groupId>
+            <artifactId>ical4j</artifactId>
+            <version>4.1.1</version>
+        </dependency>
     </dependencies>
 
     <build>

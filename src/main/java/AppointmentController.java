@@ -72,7 +72,7 @@ public class AppointmentController {
 
     public void confirmAppointment(String appointmentId) {
         Appointment appointment = findAppointmentOrThrow(appointmentId);
-        appointment.confirm();
+        appointment.setStatus(AppointmentStatus.CONFIRMED);
         appointmentRegistry.save(appointment);
     }
 
