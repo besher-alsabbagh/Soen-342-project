@@ -70,12 +70,12 @@ check that failed.
   professional and a requested specialty or professional; an appointment must start before
   it ends; a professional and a resource cannot be double booked.
 
-## Deliverables
+## Deliverables (Final)
 
 | Deliverable | Location |
 |---|---|
-| Class diagram (single, iteration 3) | `Class_Diagrams/ClassDiagram.puml`, `ClassDiagram.svg` |
-| System data model (UML) | `Data_Model/` |
+| Class diagram (single, iteration 3) | `Class_Diagrams/ClassDiagram.svg` |
+| System data model (UML) | `Data_Model/Data_Model.png`, `Data_Model/Data_Model.puml` |
 | OCL constraints | `OCL/constraints.ocl` |
 | iCal export sequence diagram | `Sequence_Diagrams/exportCalendar.png` |
 | Use case diagram | `Use_Case/UseCase_iteration3.png` |
@@ -84,6 +84,39 @@ check that failed.
 | Operation contracts | `Operation_Contracts/operation-contracts.md` |
 | System operations | `System_Operations/system-operations.md` |
 | Fully dressed scenarios | `Fully_Dressed_Scenarios/fully-dressed-scenarios.md` |
-| Domain model | `Domain_Model/` |
+| Domain model | `Domain_Model/Domain Model 342 Resource Allocation.jpg` |
+| Demo video | `Demo_Video/` |
 
-Iterations are tagged in git: `iteration-2` and `iteration-3`.
+## Contributions
+
+### Iteration 1
+
+- **Peter Fitopoulos:** fully dressed scenarios, system operations, operation contracts
+- **Tala Karraz:** use case diagram, system sequence diagrams
+- **Besher AlSabbagh:** domain model, compiling the iteration 1 report
+
+### Iteration 2
+
+- **Peter Fitopoulos:** updated fully dressed scenarios, system operations and operation
+  contracts from TA feedback; interaction diagrams; implemented Search Availability and Book
+  Appointment
+- **Tala Karraz:** use case diagram, system sequence diagrams; implemented Make Availability;
+  proof-of-concept `Main`
+- **Besher AlSabbagh:** updated domain model (TA feedback, waitlist, resource allocation);
+  class diagrams; CSV import/export of availability
+
+### Iteration 3
+
+- **Peter Fitopoulos:** iCal export (Gateway pattern), export sequence diagram, updated
+  interaction diagrams
+- **Tala Karraz:** updated use case diagram and system sequence diagrams, OCL constraints
+- **Besher AlSabbagh:** referrals and resource allocation; Maven setup; SQLite persistence
+  (Data Mapper), schema and data model; updated class diagram; interactive command-line
+  menu; README
+
+### Iteration 4
+
+- **Peter Fitopoulos:** updated the README with contributions; finalized the organization of
+  each final diagram and deliverable
+- **Tala Karraz:** demo video
+- **Besher AlSabbagh:** demo video
